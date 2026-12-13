@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:inventario_test;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+  flyway:
+    enabled: false
+
+  mail:
+    host: localhost
+    port: 3025
+
+inventario:
+  email:
+    enabled: false
+  security:
+    jwt:
+      secret: clave-de-prueba-para-jwt-con-mas-de-treinta-y-dos-bytes-suficientes
+      expiration-ms: 86400000

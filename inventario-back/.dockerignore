@@ -1,0 +1,9 @@
+.git/
+.idea/
+.vscode/
+target/
+*.log
+logs/
+.env
+.env.*
+README.md

@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/*
+  Tema institucional Universidad de Antioquia.
+  Verde institucional + blanco, con una escala tipográfica amplia y legible.
+*/
+@theme {
+  --color-udea-50: #eef7ef;
+  --color-udea-100: #d6ecd8;
+  --color-udea-200: #aedab2;
+  --color-udea-300: #7fc486;
+  --color-udea-400: #54ad5d;
+  --color-udea-500: #2f8f3a;
+  --color-udea-600: #237a2f;
+  --color-udea-700: #1c6126;
+  --color-udea-800: #184e20;
+  --color-udea-900: #14401b;
+
+  --color-ink-50: #f5f7f5;
+  --color-ink-100: #e8ece8;
+  --color-ink-200: #d2d8d2;
+  --color-ink-400: #828a82;
+  --color-ink-500: #626a62;
+  --color-ink-700: #353c35;
+  --color-ink-900: #1b1f1b;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+/*
+  Escala base cómoda y legible sin resultar excesiva.
+*/
+html {
+  font-size: 16px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ink-50);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-udea-500);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-ink-200);
+  border-radius: 9999px;
+}

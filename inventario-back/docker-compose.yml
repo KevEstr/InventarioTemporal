@@ -1,0 +1,27 @@
+version: "3.8"
+services:
+  __PROJECT_NAME__:
+    container_name: $PROJECT_NAME
+    image: $TAG_COMMIT
+    expose:
+      - "$APP_PORT"
+    env_file:
+      - $ENV
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+    restart: unless-stopped
+    labels:
+      io.portainer.accesscontrol.users: __MEMBERSLIST__
+      io.portainer.accesscontrol.teams: po
+      traefik.http.routers.__PROJECT_NAME__.rule: PathPrefix(`/$PROJECT_NAME`)
+    volumes:
+      - inventario:/inventario
+
+networks:
+  default:
+    external: true
+    name: web
+volumes:
+  inventario:

@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: inventario-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/inventario_db
+    username: postgres
+    password: 123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: false
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ""
+    password: ""
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+inventario:
+  email:
+    enabled: false
+    from: no-reply@udea.edu.co
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:${URL_FRONT:http://localhost:5173,http://localhost:4173}}
+  security:
+    jwt:
+      secret: ${JWT_SECRET:cambie-esta-clave-secreta-de-al-menos-32-bytes-en-produccion}
+      expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+server:
+  port: ${APP_PORT:8080}
+  servlet:
+    context-path: ${APP_CONTEXT_PATH:/api}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+
+logging:
+  level:
+    root: INFO
+    com.udea.inventario: DEBUG

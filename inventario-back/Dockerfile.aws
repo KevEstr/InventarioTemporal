@@ -1,0 +1,15 @@
+FROM maven:3.9-eclipse-temurin-17 AS build
+WORKDIR /build
+
+COPY pom.xml .
+RUN mvn -B -q dependency:go-offline
+
+COPY src ./src
+RUN mvn -B -q clean package -Dmaven.test.skip=true
+
+FROM amazoncorretto:21-alpine-jdk
+RUN apk add --no-cache fontconfig ttf-dejavu
+
+COPY --from=build /build/target/inventario-backend.jar /usr/local/lib/inventario-backend.jar
+
+ENTRYPOINT ["java", "-jar", "/usr/local/lib/inventario-backend.jar"]

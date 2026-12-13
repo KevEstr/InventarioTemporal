@@ -1,0 +1,55 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: inventario
+      POSTGRES_USER: inventario
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD en .env}
+    volumes:
+      - inventario_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inventario -d inventario"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./inventario-back
+      dockerfile: Dockerfile.aws
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://db:5432/inventario
+      DB_USERNAME: inventario
+      DB_PASSWORD: ${DB_PASSWORD}
+      DDL_AUTO: update
+      JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET en .env}
+      INVENTARIO_EMAIL_ENABLED: ${INVENTARIO_EMAIL_ENABLED:-false}
+      INVENTARIO_EMAIL_FROM: ${INVENTARIO_EMAIL_FROM:-no-reply@udea.edu.co}
+      SPRING_MAIL_USERNAME: ${SPRING_MAIL_USERNAME:-}
+      SPRING_MAIL_PASSWORD: ${SPRING_MAIL_PASSWORD:-}
+      MANAGEMENT_HEALTH_MAIL_ENABLED: ${MANAGEMENT_HEALTH_MAIL_ENABLED:-false}
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "8080"
+
+  front:
+    build:
+      context: ./inventario-front
+      dockerfile: Dockerfile.aws
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/inventario/api}
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-80}:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+
+volumes:
+  inventario_pgdata:
