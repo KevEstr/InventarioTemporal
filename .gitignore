@@ -4,7 +4,7 @@
 .DS_Store
 Thumbs.db
 
-*.xlsx
+/*.xlsx
 *.pem
 *.key
 backup_*.sql
